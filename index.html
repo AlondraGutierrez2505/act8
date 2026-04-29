@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Evaluación Interactiva</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #acb6e5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 300px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #6c63ff;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #5548d9;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .ok { color: green; }
+        .mid { color: orange; }
+        .bad { color: red; }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Evaluación</h2>
+
+        <input type="number" id="calificacion" placeholder="Ingresa tu calificación">
+        <input type="text" id="dia" placeholder="Ingresa un día">
+
+        <button onclick="evaluar()">Evaluar</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function evaluar() {
+            let salida = "";
+
+            let cal = document.getElementById("calificacion").value;
+            let dia = document.getElementById("dia").value.toLowerCase();
+
+            // IF
+            if (cal >= 90) {
+                salida += "<span class='ok'>Excelente desempeño</span><br>";
+            } else if (cal >= 70) {
+                salida += "<span class='mid'>Buen trabajo</span><br>";
+            } else {
+                salida += "<span class='bad'>Necesitas mejorar</span><br>";
+            }
+
+            // FOR
+            for (let i = 1; i <= 3; i++) {
+                salida += "Intento #" + i + "<br>";
+            }
+
+            // SWITCH
+            switch (dia) {
+                case "lunes":
+                    salida += "Inicio de semana 💼<br>";
+                    break;
+                case "viernes":
+                    salida += "¡Ya casi descanso! 🎉<br>";
+                    break;
+                case "sabado":
+                case "sábado":
+                    salida += "Fin de semana 😎<br>";
+                    break;
+                default:
+                    salida += "Día normal 📅<br>";
+            }
+
+            document.getElementById("resultado").innerHTML = salida;
+        }
+    </script>
+
+</body>
+</html>
